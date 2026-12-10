@@ -1,0 +1,56 @@
+# ── Dependencias y build ─────────────────────────────
+# El proyecto no tiene build, pero se prevé por si se añade.
+node_modules/
+dist/
+build/
+.cache/
+
+# ── Entorno y secretos ───────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Logs ─────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Tests y cobertura ────────────────────────────────
+coverage/
+.nyc_output/
+*.lcov
+test-results/
+
+# ── Plataformas de despliegue ────────────────────────
+.vercel/
+.netlify/
+
+# ── Sistema operativo ────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editores ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Herramientas y documentación de desarrollo ───────
+# No forman parte de la web desplegada.
+.agents/
+.opencode/
+opencode.json
+skills-lock.json
+AGENTS.md
+MEMORY.md
+docs/
+specs/
+tests/
+
+# ── Recursos no usados por la web ────────────────────
+# Original a 2048 px: la web usa las versiones de 256 y 64.
+assets/arcanumLogo.png

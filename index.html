@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arcanum Studium</title>
+<link rel="icon" type="image/png" href="./assets/arcanumLogo-64.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div class="hero-logo">
+      <img src="assets/arcanumLogo-256.png" alt="Logo de Arcanum" width="256" height="256" decoding="async" fetchpriority="high">
+    </div>
+    <span class="hero-number" id="streak">0</span>
+    <span class="hero-label" id="streak-label">días seguidos</span>
+  </div>
+  <nav class="stats">
+    <span id="best-streak" class="stat">Récord: 0 días</span>
+    <span id="weekly-minutes" class="stat">Esta semana: 0 min</span>
+    <span id="monthly-days" class="stat">Este mes: 0 días</span>
+  </nav>
+</header>
+<main>
+<section id="heatmap-section" role="region" aria-label="Mi progreso">
+  <h2>Mi progreso</h2>
+  <div class="heatmap-body">
+    <div class="heatmap-day-labels" aria-hidden="true"></div>
+    <div class="heatmap-scroll">
+      <div id="heatmap-grid" class="heatmap-grid"></div>
+    </div>
+  </div>
+  <div id="heatmap-detail" class="heatmap-detail" role="status" aria-live="polite" aria-label="Detalle del día" hidden></div>
+</section>
+<aside id="sidebar">
+  <h3>Asignaturas esta semana</h3>
+  <ul id="subjects-sidebar-list"></ul>
+</aside>
+<section id="subjects-section">
+  <form id="subjects-form" onsubmit="event.preventDefault(); addSubject();">
+    <label for="subjects">Asignaturas</label>
+    <div class="subject-row">
+      <input type="text" id="subjects" name="subjects" placeholder="Matemáticas, Física, Literatura" required>
+      <button type="submit" class="subject-add-btn" aria-label="Añadir asignaturas">+</button>
+    </div>
+  </form>
+</section>
+<div id="practice-panel">
+<section id="form-section">
+  <h2>Registrar sesión</h2>
+  <form id="session-form">
+    <div class="field">
+      <label for="date">Fecha</label>
+      <input type="date" id="date" name="date" required>
+    </div>
+    <div class="field">
+      <label for="topic">Asignaturas</label>
+      <select id="topic" name="topic" required></select>
+    </div>
+    <div class="field">
+      <label for="minutes">Minutos</label>
+      <input type="number" id="minutes" name="minutes" min="1" required>
+    </div>
+    <button type="submit">Añadir sesión</button>
+  </form>
+</section>
+<section id="timer-section" aria-labelledby="timer-heading">
+  <h2 id="timer-heading">Cronómetro</h2>
+  <div class="timer-field">
+    <label for="timer-subject">Asignatura</label>
+    <select id="timer-subject"></select>
+  </div>
+  <p id="timer-empty-hint" class="timer-hint" hidden>Añade una asignatura para usar el cronómetro</p>
+  <span id="timer-clock" class="timer-clock" role="timer" aria-live="off">00:00:00</span>
+  <div class="timer-controls">
+    <button type="button" id="timer-start" class="timer-btn timer-btn--primary" aria-label="Empezar" title="Empezar" disabled>
+      <svg class="timer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"></path></svg>
+    </button>
+    <button type="button" id="timer-pause" class="timer-btn" aria-label="Pausar" title="Pausar" disabled>
+      <svg class="timer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg>
+    </button>
+    <button type="button" id="timer-finish" class="timer-btn" disabled>Finalizar</button>
+  </div>
+  <p id="timer-status" class="timer-status timer-status--info" role="status" aria-live="polite" aria-atomic="true">Cronómetro inactivo</p>
+  <div id="timer-limit" class="timer-limit" role="group" aria-label="Máximo de 12 horas alcanzado" hidden>
+    <button type="button" id="timer-save-limit" class="timer-btn timer-btn--primary">Guardar 12 h</button>
+    <button type="button" id="timer-discard-limit" class="timer-btn">Descartar</button>
+  </div>
+</section>
+</div>
+<section id="sessions-section">
+  <h2>Sesiones recientes</h2>
+  <ul id="session-list"></ul>
+</section>
+<section id="backup-section">
+  <h2>Datos y copia de seguridad</h2>
+  <div class="backup-buttons">
+    <button type="button" id="export-btn">Exportar mis datos</button>
+    <button type="button" id="import-btn">Importar datos</button>
+  </div>
+  <input type="file" id="import-file" accept=".json" hidden>
+  <p id="backup-status" class="backup-status" role="status" aria-live="polite" aria-label="Estado de la copia de seguridad" hidden></p>
+</section>
+</main>
+<footer class="site-footer">
+  <p>© 2026 Hader Franco. All Rights Reserved.</p>
+  <p><a href="https://github.com/DfrancGo" target="_blank" rel="noopener noreferrer">GitHub de Hader Franco</a></p>
+</footer>
+<script src="heatmap.js"></script>
+<script src="timer.js"></script>
+<script src="exportimport.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
