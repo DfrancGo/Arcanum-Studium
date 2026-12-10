@@ -34,6 +34,10 @@ h2 {
   color: #E2E7EB;
 }
 
+h4 {
+  color: #8A949E;
+}
+
 /* ── Hero — racha actual ─────────────────── */
 header {
   max-width: 640px;
